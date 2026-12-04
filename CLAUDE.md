@@ -5,6 +5,22 @@ Act ONLY on direct instructions given in this session. Do NOT resume prior
 threads, scan for open items, run audits or verifications, or open pull
 requests unless explicitly asked. When the assigned task is done, stop.
 
+## PLATFORM SYNC RULE — Printify is the single source of truth (Maiku's order 2026-11-27, VERY IMPORTANT, one of the most important rules)
+Printify must be FULLY ACCURATE first. Every product change — title,
+description, images, mockups, variants, prices, tags, shipping — goes
+through Printify, then is published FROM Printify to Shopify (and to Etsy
+when it opens). NOTHING is edited directly on Shopify or Etsy. No platform
+may disagree with or contradict another: if Shopify/Etsy and Printify
+differ, Printify is right and the other platform is fixed via a Printify
+publish. MOST IMPORTANTLY: the customer must receive EXACTLY what is shown
+in the Shopify images and descriptions — what they think they are buying
+when they purchase. Any gap between what is shown and what is shipped is a
+failure. After every publish, verify LIVE that the listing matches Printify
+before calling it done.
+
+## SHIPPING PROFILE RULE — never tick "Shipping profile" on a sticker republish (Maiku's order 2026-11-27, VERY IMPORTANT)
+Printify CANNOT point a product at the Shopify delivery profile "Stickers and Sheets". Its per-product shipping picker lists only Printify's own profiles, and "Stickers and Sheets" is not among them (verified 2026-11-27: 17 options, searching filters to zero). All 11 sticker products sit in "Stickers and Sheets" on Shopify ONLY because they were moved there on the Shopify side, while Printify still holds a Standard profile (SPOKE or Printed Simply, weight-based, no free shipping at $50) as each product's shipping template. NEVER tick "Shipping profile" when publishing ANY sticker product from Printify. A Shipping-ticked publish pulls that product back out of "Stickers and Sheets" into its Printify Standard profile, breaking the $4.99 US / $9.99 Canada / free at $50+ rates the descriptions promise. The Shopify-side move is the operative fix. There is no Printify-side durable route. API ROUTE TESTED AND DOES NOT WORK (2026-11-27, Four Poses): update-product with external.shipping_template_id set to 109253132355 returned 200 and echoed the new value, but a fresh GET still shows the old Standard template. The field is server-managed, set only by the publish flow. Do NOT retry this.
+
 ## Reads — keep context small
 - Do NOT read MEMORY.md, PRODUCTION_BRIEF.md, .design-sync/, or any archive/
   file unless the task explicitly requires history.
@@ -41,23 +57,28 @@ requests unless explicitly asked. When the assigned task is done, stop.
   as a bored technician reciting specs is a bug — always re-read output for
   "does this sound boring" before treating dry/deadpan instructions as done.
 - Store: Shopify, faebriq.com, USD, ships US + Canada only. Free shipping
-  baked into prices for apparel, cap and tote. Stickers + sheet ship separately
-  (SPOKE) at a flat $4.99 US / $9.99 CA via the "Stickers (SPOKE)" shipping
-  profile (2026-10-01). Never write "free shipping on everything".
+  baked into prices for apparel, cap and tote. Stickers + sheets ship via the
+  "Stickers and Sheets" shipping profile: $4.99 US / $9.99 CA under $50,
+  free at $50 and over (verified in Shopify 2026-11-22; the SPOKE profile
+  holds only the Archived "Kiss-Cut Stickers"). Never write "free shipping
+  on everything".
 - Live catalog (repriced in Shopify 2026-10-01; tees raised $30 to $32 on
   2026-10-06 after Printify costs showed large-size Canada tees losing
   money at $30): 6 tees (404, Code It, Deploying, Not A Bug, Off The Clock,
   Please Hold) $32; crewneck $42; hoodie $54; cap $32; ONE price for every size,
-  never charge more for bigger sizes (Maurice, 2026-10-01); 404 tote $34 (AS Colour 1001 via Fulfill Engine is the Active listing per the 2026-11-14 product audit; see Fulfillment); 5 single stickers
+  never charge more for bigger sizes (Maurice, 2026-10-01); 404 tote $34
+  (AS Colour, handle 404-straight-not-found-tote-as-colour) is DRAFTED since
+  2026-11-14, out of stock: relist only when Printify shows stock; the
+  Liberty canvas tote (handle 404-straight-not-found-tote) is ARCHIVED
+  (verified in Shopify 2026-11-22); 5 single stickers
   $4 to $6 and sticker sheet $11.99 to $13.99 (6x4 only) (3 active, 3 Draft);
   FÆ mascot stickers (added 2026-10-03, collection `fae`): 4 kiss-cut
   $3.99 to $7.99 and FÆ Sticker Sheet: Four Poses $12.99 to $19.99.
-  Parked as Draft for a possible future product line (Maurice, 2026-10-23):
-  FÆ Doll Kiss-Cut Sticker and the FÆ "Mascot Poses" sticker sheet. Not
-  live, prices not set; do not activate or price them without Maurice.
-  A Printify publish resets Shopify prices, images and copy, and drops new
+  FÆ Doll Kiss-Cut Sticker is LIVE on purpose (Maurice kept it live
+  2026-11-17; $4.99 to $5.99). The FÆ "Mascot Poses" sheet is Archived.
+  A Printify publish with those boxes ticked resets Shopify prices, images and copy, and drops new
   variants into Printify-made shipping profiles: move sticker variants into
-  "Stickers (SPOKE)" and apparel into "General profile" after every publish.
+  "Stickers and Sheets" and apparel into "General profile" after every publish.
 - Front-print height LOCKED (Maurice, 2026-10-10): print centre at mid rib
   cage, 0.65 of the way from collar seam to armpit (chest-logo / pendant
   height). Applies to every on-model photo and any placement check.
@@ -69,21 +90,27 @@ requests unless explicitly asked. When the assigned task is done, stop.
   neckline seam (hoodie: bottom of the hood V).
 - FÆ = the locked promoter mascot (Notion: FÆBRIQ Content OS). Apparel is
   the hero, FÆ presents.
-- Product photos (Maurice, 2026-10-04): charcoal studio sweep, #19191B
-  corners to ~#2E2E30 behind the product, 4:5 at 2048x2560, made with
-  tools/mockup_to_charcoal.py. Never white or light backgrounds. Gallery
-  order: front, on-model, close-up, folded.
+- Product photos (Maurice, 2026-11-18, replaces the 2026-11-17 grey 81
+  and 2026-10-04 charcoal rules): real studio look, the garment lying on a
+  dark grey table under one lamp. Table ~42 at the corners, a soft lamp
+  halo around the garment (hot spot ~140 behind it), a soft contact shadow
+  under the hem, faint table grain, 4:5 at 2048x2560. Made with
+  tools/mockup_to_charcoal.py (old filename kept). A flat gradient with no
+  visible lamp is a bug, not the look. Never white
+  or light backgrounds. Model shots: straight-on (no 3/4 turn), print
+  centred, hoodie drawstrings tied clear of the print. Gallery order:
+  front, on-model, close-up, folded; 4:5 only, no banner crops in galleries.
+  Close-up = the full front print (tool flag --print-closeup on the front
+  flat), never Printify's collar close-up that cuts the slogan off.
+  Alt text describes the image as it is, never the target spec.
 - Image record (Maurice, 2026-10-15): every Shopify image upload is saved
   to imagery/shopify/ with a row in imagery/MANIFEST.csv the same day
   (product, Shopify image ID, gallery position, SHA-256). Replaced or
   deleted images get their row updated, not left stale.
-- Fulfillment: Printify. Stickers = SPOKE kiss-cut. Tote (corrected 2026-11-14, live Shopify + Printify audit) = AS Colour 1001 via
-  Fulfill Engine: Active in Shopify (inventory shows 9999) but OUT OF STOCK in
-  Printify, so do not relaunch with it listed until stock returns. Liberty
-  canvas tote is Archived in Shopify with a Printify "Publishing error"; do not
-  re-publish it. The 2026-10-01 switch to Liberty did not stick.
-  Cap = OTTO 18-253 via Printify Choice, DTF — embroidery
-  is UNVERIFIED; never claim embroidery anywhere.
+- Fulfillment: Printify. Stickers = SPOKE kiss-cut. Tote = AS Colour 1001 via Fulfill Engine (Draft since 2026-11-14, out of stock); Liberty canvas tote 15x16 is Archived (verified in Shopify 2026-11-22)
+  Cap = OTTO 18-253 via Printify Choice, DTF. Embroidery verified not
+  applicable (2026-11-19): Duplium offers DTF only for this blank; never
+  claim embroidery anywhere.
 - Themes: `faebriqtheme-launch-fix` = LIVE (MAIN, verified in Shopify
   2026-11-03): any edit to it is public at once.
   `faebriqtheme-launch-2026-08-06-review` = unpublished. Never publish themes
@@ -99,7 +126,20 @@ requests unless explicitly asked. When the assigned task is done, stop.
 
 ## Hard gates
 - No purchases or sample orders without checkout-screen confirmation.
-- No Printify→Shopify publishes or syncs (they overwrite Shopify edits).
+- Printify is the source of truth and publishing is how changes reach Shopify
+  (Maurice, 2026-11-21: what Printify makes must match what the site shows).
+  Publish only when Maurice has approved that exact change in that session, and
+  in the publish dialog tick ONLY the boxes for that change; leave title,
+  description, images and tags unticked unless they are the change. If the
+  dialog is unclear, stop and report. Check Shopify afterwards. Checklist
+  (Maurice, 2026-11-19), because a publish can overwrite Shopify edits:
+  1. Before: snapshot from Shopify the title, description, SEO title and
+     description, handle, tags, product type, collections, every variant
+     price, gallery order, alt text and the on-model images.
+  2. After: every size at the one locked price (tees $32), copy/SEO/handle
+     match the snapshot, variants back in "General profile" (stickers in
+     "Stickers and Sheets"), gallery order and on-model images restored, alt
+     text redone. Any price drop must still clear the profit rule below.
 - No Printify artwork, file, placement or scale changes (swaps, re-uploads,
   moves) without Maurice's explicit OK in that session (Maurice, 2026-10-10:
   earlier sessions swapped his apparel files without asking).

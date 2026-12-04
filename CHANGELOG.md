@@ -262,11 +262,51 @@ Why: verified the external audit against Shopify; store is paused, so "Now Live"
 Why: the cloud session that made them is temporary; MP4s, raw media and voice WAVs stay out of git.
 2026/11/08: social/newsletter/ added: newsletter Master Prompt (verbatim from Maurice) and approved hero rotation, issues 1 to 6.
 Why: backup copy for the biweekly newsletter-draft scheduled task; Notion holds the working copy.
+2026/11/12: newsletter Master Prompt gains a Gay calendar section: built only once a send date exists; queer leather, fetish and kink events allowed.
+Why: Maiku's call on the Pig Week question; Issue #1 has no send date yet.
+2026/11/13: newsletter Master Prompt: apparel is S to 3XL only. Why: live hoodie shows 4XL/5XL variants, which Maiku does not offer.
 2026/11/14: Lighthouse fixes prepared (fonts via head link, homepage cards stop competing with hero image, cart drawer inert when closed); paste guide LIGHTHOUSE_FIXES_2026-11-14.md. Live theme ID is now 189810704451; repo theme mirror is stale vs live.
 Why: Shopify connector cannot write the live theme, so Maurice applies them in the code editor.
 2026/11/14: Off The Clock reel V02 (hoodie on screen all 18.5s) source added; 4 reels logged as Drafts in Notion Content Library.
 Why: V01 broke Content OS rules (apparel half the runtime, punchline on the print, hoodie product).
-2026/11/16: CLAUDE.md tote facts corrected: AS Colour 1001 is the Active tote (out of stock in Printify), Liberty is Archived with a publishing error.
-Why: the 2026-11-14 product audit showed CLAUDE.md had it backwards.
+2026/11/18: CLAUDE.md updated: product photo background is grey 81 with soft spotlight (charcoal retired), FÆ Doll sticker live on purpose, tote drafted 2026-11-14.
+Why: Maurice's 2026-11-17 decisions; the old charcoal and Doll-parked lines would make the next session undo them.
+2026/11/18: tools/mockup_to_charcoal.py retuned to grey 81 with a round spotlight (centre 95, corners 65, frame mean ~81); also changes tools/card_on_sweep.py, which imports its sweep.
+Why: CLAUDE.md now sets grey 81 as the photo background; the tool still made retired charcoal.
+2026/11/18: mockup tool and CLAUDE.md switched to Maurice's pick: dark grey table under one lamp (corners ~42, halo ~140 behind the garment, contact shadow).
+Why: the grey 81 retune was a flat gradient; Maurice wants the real tabletop-with-a-lamp look.
+2026/11/18: mockup tool ground cutoff now 85 by default, so the grey drop shadow under the cap brim no longer shows.
+Why: Maurice flagged the grey crescent under the cap; checked on all 27 mockups, no print lost.
+2026/11/18: mockup tool zooms full product shots ~12% (garment fills more of the frame) and adds --print-closeup (whole front print, max 2x zoom); CLAUDE.md close-up rule added.
+Why: Maurice asked to scale up and fix close-ups; Printify's collar close-ups cut the slogan off in the source files.
+2026/11/18: regenerated 27 studio images (front, print close-up, folded, hoodie back) into assets/mockups/2026-11-18-studio/; not uploaded.
+Why: Maurice started the regeneration after the tool retune; Shopify upload is a separate step.
+2026/11/19: CLAUDE.md hard gate changed: Printify to Shopify publishes allowed with a snapshot, publish-only-what-is-needed, restore checklist.
+Why: Maurice wants Muse to publish the new images through Printify.
+2026/11/19: Deploying tee front flat made from Maurice's reference photo with the real print file at Printify size (assets/mockups/2026-11-19-studio/, tools/flat_from_reference.py); other 8 wait for approval.
+Why: the 2026-11-18 set had too little table/fabric separation; Maurice supplied a reference look.
+2026/11/19: 6 tee front flats rendered at the approved reference position (print top 34.9% of body width below the top of the back collar), widths from each tee's Printify scale; tool now anchors on the print top.
+Why: Maurice ruled out the 3-inch standard; photos must match the approved position, Printify placement is a separate pre-launch call.
+2026/11/19: 6 tee print close-ups rendered from the reference (tools/flat_from_reference.py --closeup, print placed at close-up resolution from the 4500px files).
+Why: Phase 2 after Maurice approved the 6 tee flats; folded views wait for a folded reference photo.
+2026/11/19: uploaded 12 tee images to Shopify (front + print close-up per tee), gallery front/on-model/close-up, old fronts detached not deleted; files in imagery/shopify/, 20 MANIFEST rows.
+Why: Maurice approved the reference-look tee set and asked to upload.
+2026/11/19: Deploying tee folded image (old 2026-11-18 style) detached from the gallery, kept in Shopify Files; MANIFEST row updated.
+Why: it no longer matched the new reference look; Maurice asked to fix it.
+2026/11/22: CLAUDE.md cap line: embroidery verified not applicable (Duplium offers DTF only for OTTO 18-253); 15 new imagery files added (v2 models, approved references, archived drops).
+Why: Maurice pushed last night's imagery bundle; zip text files left out because they were older than the repo.
+2026/11/22: CLAUDE.md tote and sticker shipping lines corrected to live Shopify: AS Colour tote is the Draft, Liberty is Archived; stickers ship via "Stickers and Sheets" (free at $50+), not SPOKE.
+Why: read-only Shopify check showed both lines were out of date.
+2026/11/21: CLAUDE.md Hard gates: Printify publishes to Shopify are now allowed with Maurice's per-change approval, ticking only the boxes for that change.
+Why: Maurice's call; Printify must match what the website shows. Old gate said never publish.
+2026/11/21: Added 9 dark sticker-sheet mockups to assets/mockups/canva-sync-2026-11-21/ (composited from print files, not generated). Why: Canva-sync imagery gap; 3 apparel model shots still missing.
+2026/11/22: Added 3 generated apparel model shots (hoodie, cap, tote) to assets/mockups/canva-sync-2026-11-21/, 928x1152, via Figma AI on existing credits. Why: finish Canva-sync gap; sizes follow Printify print specs.
+2026/11/22: Removed my 3 Figma-generated apparel .png shots from canva-sync-2026-11-21; the newer, larger .jpg models from PR 70 stay. Why: Maurice chose the most recent versions.
+2026/11/22: Full Drop front image replaced with the 2048x2560 live file (Shopify ID 46780667560003, white sheet, four stickers); MANIFEST row updated with ID, size, file size and SHA-256.
+Why: repo held the stale 2026/10/10 landscape; this fix missed the PR #70 merge.
+2026/11/25: Added LAUNCH_CHECKLIST.md: pre-launch items doable while the Shopify plan is paused, and launch-day steps after unpausing.
+Why: Maurice keeps the plan paused until the site is fully ready, so unpause day should be one pass through a list.
+2026/11/25: LAUNCH_CHECKLIST.md updated: Content OS and FAE Doll sticker items ticked, Reels section added (save MP4s, V02 review, FAE voice gate), relaunch target noted.
+Why: Content OS session finished item 9; new open items came out of it.
 2026/12/04: tools/ai-video-studio/ added: exact source of AI Video Studio v0.1.0-beta.19 (MIT) plus FAEBRIQ-COPY.md with setup steps.
 Why: cloud containers get wiped; the studio was lost once and had to be reinstalled.

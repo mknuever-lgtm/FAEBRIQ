@@ -1,0 +1,136 @@
+/* Projects filters and owner series. Reuses the library filter menus and field styles. */
+.project-list>.project-filters{display:inline-flex;margin-top:18px;max-width:100%;overflow-x:auto}
+/* Search, Series, Format and Sort by share one row. The search takes a little more room than each menu, not the whole row. */
+.project-toolbar.library-toolbar{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(150px,1fr));align-items:end;gap:12px;margin:14px 0 0}
+.project-toolbar .search-wrap{width:auto}
+.project-toolbar #project-search{width:100%;height:44px;font-size:13px;border-color:#d9dccf;padding:11px 12px 11px 38px}
+.project-toolbar .collection-filter-heading{min-height:21px}
+.project-result-row{margin:14px 0 18px}
+.project-clear-filters,.library-clear-filters{font-size:12px;padding:6px 0;white-space:nowrap}
+/* Sort by, styled like the filter menus beside it. Shared by Projects and the Reference Library. */
+.toolbar-sort select{width:100%;height:44px;appearance:none;-webkit-appearance:none;background:#fafbf5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23425332' stroke-width='1.5'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center;border:1px solid #cdd6bd;border-radius:7px;padding:0 38px 0 14px;font-size:13px;color:#425332;cursor:pointer;text-overflow:ellipsis;transition:background-color .15s,border-color .15s}
+.toolbar-sort select:hover{background-color:#f1f4e9;border-color:#a8b98b}
+.toolbar-sort select:focus-visible{outline:1px solid #73835d;outline-offset:2px}
+#series-status{margin:0 0 16px}
+.project-card-meta{display:inline-flex;align-items:center;min-width:0;flex-wrap:wrap}.project-card-meta>[aria-hidden=true]{padding:0 6px}
+.project-card-series{background:none;border:0;padding:0;font:inherit;color:#566b3c;cursor:pointer;text-decoration:underline;text-decoration-color:#c8d2b6;text-underline-offset:2px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-card-series:hover{color:#35422c;text-decoration-color:currentColor}
+.project-heading-actions{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.project-heading-actions>button{font-size:12px;flex-shrink:0}
+.project-series-button{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* New series, inside the Series filter menu. */
+.multi-filter-create{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;margin-top:4px;padding:10px 9px;border:0;border-top:1px solid #eceee5;border-radius:0 0 6px 6px;background:none;color:#4d6334;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+.multi-filter-create:hover,.multi-filter-create:focus-visible{background:#f2f5e9;outline:none}
+.multi-filter-empty+.multi-filter-create{border-top:0}
+.multi-filter-create span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.multi-filter-create-plus{display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:#e4ebd2;color:#4d6334;font-size:15px;font-weight:500;line-height:1}
+
+/* Project pictures in series views. A video shows an early frame; nothing is generated. */
+.series-thumb{position:relative;flex-shrink:0;display:grid;place-items:center;width:46px;height:62px;border-radius:6px;overflow:hidden;background:#20251c}
+.series-thumb img,.series-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.series-thumb-empty{font:22px InstrumentLocal,Georgia,serif;color:#dce5a9}
+.series-thumb-small{width:34px;height:46px;border-radius:5px}
+.series-thumb-stack{width:62px;height:88px;border-radius:8px;border:2px solid #f6f7ef;box-shadow:0 3px 10px #1d22172b}
+.series-project-row{display:flex;align-items:center;gap:14px;min-width:0}
+.series-project-copy{display:grid;gap:3px;min-width:0;flex:1}
+.series-project-copy strong{font-weight:600;color:#282c22;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.series-project-copy small{color:#738065;font-size:12px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#series-assign-summary{padding:12px;border:1px solid #e2e7d8;border-radius:10px;background:#fafbf6}
+
+/* Series header: newest artwork, name and count, then actions. */
+.series-header{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 24px;align-items:center;margin:0 0 22px;padding:22px 24px;background:#f6f7ef;border:1px solid #dde3d1;border-radius:12px}
+.series-header.has-covers{grid-template-columns:auto minmax(0,1fr)}
+.series-header.has-covers .series-header-copy,.series-header.has-covers .series-header-actions{grid-column:2}
+.series-cover-stack{grid-row:1/3;display:flex;align-self:center;padding-right:4px}
+.series-cover-stack .series-thumb{z-index:3}
+.series-cover-stack .series-thumb+.series-thumb{margin-left:-26px;z-index:2;transform:scale(.94)}
+.series-cover-stack .series-thumb+.series-thumb+.series-thumb{z-index:1;transform:scale(.88)}
+.series-header-copy h2{font-size:26px;letter-spacing:-.6px;margin:0;line-height:1.15}
+.series-header-copy .eyebrow{font-size:9px;margin:0 0 8px}
+.series-header-copy p:not(.eyebrow){margin:8px 0 0;font-size:12px;color:#657458}
+.series-header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.series-header-actions>button{font-size:12px}
+.series-menu .reference-menu-items{left:auto;right:0;top:calc(100% + 8px);bottom:auto}
+.series-notes{grid-column:1/-1;border-top:1px solid #e2e7d8;padding-top:14px;font-size:13px}
+.series-notes>summary{cursor:pointer;color:#536643;font-size:12px}
+.series-notes-text{margin-top:10px;line-height:1.7;color:#3e4836;max-height:340px;overflow:auto}
+.series-notes-empty{margin:10px 0 0;line-height:1.65;color:#68765b}
+.project-list .empty{padding:64px 20px 72px}
+.project-list .empty em{display:block;font:24px/1.25 ArchivoLocal;font-style:normal;letter-spacing:-.5px;color:#282c22}
+.project-list .empty p{margin:10px 0 0;font-size:13px}
+.project-list .empty .secondary,.project-list .empty .text-button{margin-top:18px}
+
+/* Series windows: the same frame as Start a project. */
+.series-dialog{width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;overflow:hidden;border:1px solid #dce2d1;border-radius:14px;background:#fffef8;color:#252820;box-shadow:0 20px 70px #14200d35}
+.series-dialog[open]{display:flex;flex-direction:column}
+.series-dialog::backdrop{background:#25282099;backdrop-filter:blur(3px)}
+.series-dialog-shell{display:flex;flex-direction:column;flex:1;min-height:0}
+.series-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px 26px 20px;border-bottom:1px solid #e0e5d7;flex:none}
+.series-dialog-head>div{min-width:0}
+.series-dialog-head h2{font:25px/1.2 ArchivoLocal;letter-spacing:-.5px;margin:0;color:#252820;overflow-wrap:anywhere}
+.series-dialog-lead{margin:8px 0 0;max-width:470px;font-size:13px;line-height:1.6;color:#68765b}
+.series-dialog-lead[hidden]{display:none}
+.series-dialog-head .close-button{width:34px;height:34px;font-size:22px}
+.series-dialog-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 26px 18px}
+.series-dialog-foot{display:flex;align-items:center;justify-content:flex-end;gap:22px;flex:none;padding:16px 26px 20px;border-top:1px solid #e0e5d7;background:#f8faef}
+.series-dialog .collection-field{gap:8px;margin-top:18px;font-size:13px;font-weight:600;color:#33392b}
+.series-dialog-body>.collection-field:first-child{margin-top:0}
+.series-dialog .collection-field input,.series-dialog .collection-field select{font-weight:400;font-size:14px}
+.series-dialog :is(input,select):is(:focus,:focus-visible){outline:none;border-color:#8ca367;box-shadow:inset 0 0 0 1px #8ca367}
+.series-field-hint{margin:10px 0 0;font-size:12px;line-height:1.55;color:#738065}
+.series-field-hint:empty,.series-field-hint[hidden]{display:none}
+.series-error{margin:10px 0 0;line-height:1.5;color:#79513f}
+.series-error:empty{display:none}
+
+/* Add existing projects: the list scrolls; search and actions stay in view. */
+.series-add-body{display:flex;flex-direction:column;padding-bottom:0}
+.series-search{position:relative;display:flex;align-items:center;flex:none;color:#7e8574}
+.series-search svg{position:absolute;left:14px}
+.series-add-search{width:100%;min-height:44px;border:1px solid #cbd5bb;border-radius:8px;padding:11px 14px 11px 40px;background:#fafbf6;font:inherit;color:inherit}
+.series-add-search::-webkit-search-cancel-button{display:none}
+.series-add-list{flex:1;min-height:120px;margin:12px -26px 0;padding:0 12px 12px;overflow:auto;overscroll-behavior:contain;border-top:1px solid transparent}
+.series-add-option{display:flex;gap:14px;align-items:center;padding:9px 14px;border-radius:9px;cursor:pointer;transition:background .15s}
+.series-add-option+.series-add-option{margin-top:2px}
+.series-add-option:hover{background:#f4f6ec}
+.series-add-option:has(input:checked){background:#eef3e1}
+.series-add-option:has(input:focus-visible){outline:2px solid #8ca367;outline-offset:-2px}
+.series-add-option input{width:18px;height:18px;margin:0;accent-color:#5f7a3a;flex-shrink:0}
+.series-add-move{justify-self:start;margin-top:3px;padding:2px 8px;border-radius:4px;background:#f3ead8;color:#7a5a2c;font-size:11px;line-height:1.5}
+.series-add-list .collection-empty{padding:14px;margin:0}
+.series-add-body .series-error{margin:0 0 12px}
+.series-add-count{margin-right:auto;font-size:13px;color:#617052}
+#series-add-submit{white-space:nowrap}
+
+/* Manage. */
+.series-manage-status{margin:0;line-height:1.5;color:#79513f}
+.series-manage-status:empty{display:none}
+.series-manage-row{margin:0 0 12px;padding:14px 16px}
+.series-manage-row .collection-manage-heading strong{font-weight:600;color:#282c22}
+.series-manage-row .collection-manage-heading small{margin-top:3px}
+.collection-contents .series-project-row{flex:1}
+.series-undo{margin:0 0 12px;padding:12px 16px;background:#edf1e4;border-radius:8px}
+#series-removed{margin-top:18px;font-size:13px}
+#series-removed>summary{cursor:pointer;color:#536643}
+.series-empty{display:grid;justify-items:center;gap:6px;padding:26px 12px 14px;text-align:center}
+.series-empty-art{position:relative;width:92px;height:72px;margin-bottom:12px}
+.series-empty-art span{position:absolute;top:8px;width:44px;height:60px;border:2px solid #fffef8;border-radius:7px;background:#e8ecdd;box-shadow:0 4px 12px #1d221722}
+.series-empty-art span:nth-child(1){left:2px;transform:rotate(-9deg)}
+.series-empty-art span:nth-child(2){left:24px;top:2px;z-index:1;background:#dfe9a8}
+.series-empty-art span:nth-child(3){right:2px;transform:rotate(9deg)}
+.series-empty strong{font-size:15px;color:#282c22}
+.series-empty p{margin:0;max-width:360px;font-size:13px;line-height:1.6;color:#68765b}
+.start-series{display:grid;gap:8px;margin-bottom:18px}
+.start-series select{width:100%;min-height:44px;border:1px solid #cbd5bb;border-radius:7px;padding:10px 12px;background:#fafbf6;font:inherit;color:inherit}
+.start-series .start-field-help{margin:0}
+
+@media(max-width:900px){.project-toolbar.library-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.project-toolbar .search-wrap{grid-column:1/-1}}
+@media(max-width:730px){.project-heading-actions{justify-content:flex-start;margin-top:14px}}
+@media(max-width:550px){
+ .project-list>.project-filters{display:grid;grid-template-columns:1fr 1fr;width:100%;overflow:visible}.project-list>.project-filters button{white-space:normal}
+ .project-toolbar.library-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.project-toolbar>.collection-filter:nth-child(2){grid-column:1/-1}.project-toolbar>.toolbar-sort{grid-column:2}.project-result-row{margin:12px 0 16px}
+ .series-header{padding:18px;gap:14px 16px}.series-header.has-covers .series-header-actions{grid-column:1/-1}.series-cover-stack{grid-row:1}.series-thumb-stack{width:48px;height:68px}.series-cover-stack .series-thumb+.series-thumb{margin-left:-20px}.series-header-copy h2{font-size:22px}.series-header-actions>button{flex:1 1 auto}
+ .series-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ .series-dialog-head{padding:18px 18px 16px}.series-dialog-head h2{font-size:22px}.series-dialog-body{padding:18px}.series-add-list{margin:12px -18px 0;padding:0 6px 10px}.series-dialog-foot{padding:14px 18px max(18px,env(safe-area-inset-bottom));gap:18px}
+ .series-add-count{display:none}.series-dialog-foot .text-button{margin-left:auto}.series-add-option{padding:9px 12px;gap:12px}
+}

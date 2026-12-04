@@ -268,3 +268,5 @@ Why: Shopify connector cannot write the live theme, so Maurice applies them in t
 Why: V01 broke Content OS rules (apparel half the runtime, punchline on the print, hoodie product).
 2026/11/16: CLAUDE.md tote facts corrected: AS Colour 1001 is the Active tote (out of stock in Printify), Liberty is Archived with a publishing error.
 Why: the 2026-11-14 product audit showed CLAUDE.md had it backwards.
+2026/12/04: tools/ai-video-studio/ added: exact source of AI Video Studio v0.1.0-beta.19 (MIT) plus FAEBRIQ-COPY.md with setup steps.
+Why: cloud containers get wiped; the studio was lost once and had to be reinstalled.

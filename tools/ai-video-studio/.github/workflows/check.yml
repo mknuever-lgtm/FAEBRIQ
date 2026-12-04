@@ -1,0 +1,133 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  core:
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Standard-library tests also run on Intel macOS. Keep Apple Silicon
+        # media/setup verification in the release pilot; its hosted pool can
+        # fail to acquire a runner before any test starts.
+        os: [ubuntu-latest, macos-15-intel]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: python3 scripts/check_release.py --git-ref HEAD
+      - run: python3 -m unittest discover -s style-library -p 'test_*.py' -q
+      - run: for file in style-library/dist/*.js; do node --check "$file"; done
+      - run: node --test style-library/test_*.js
+      - run: python3 scripts/export_release.py --name ci-source-check
+  windows:
+    # Early Windows evidence. Informational only: release-gate does not need
+    # this job, so a Windows failure is reported here without blocking merges
+    # or releases. Every step runs even if an earlier one fails, so one run
+    # shows everything that passes and fails on Windows.
+    timeout-minutes: 20
+    runs-on: windows-latest
+    continue-on-error: true
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Release files match the allowlist
+        if: ${{ !cancelled() }}
+        run: python scripts/check_release.py --git-ref HEAD
+      - name: Python tests (verbose, one line per test)
+        if: ${{ !cancelled() }}
+        run: python -m unittest discover -s style-library -p 'test_*.py' -v
+      - name: Gallery scripts parse
+        if: ${{ !cancelled() }}
+        run: for file in style-library/dist/*.js; do node --check "$file"; done
+      - name: Gallery tests
+        if: ${{ !cancelled() }}
+        run: node --test style-library/test_*.js
+      - name: Starter export builds
+        if: ${{ !cancelled() }}
+        run: python scripts/export_release.py --name ci-source-check
+  windows-setup:
+    # Early Windows evidence for a real install: media setup (hash-pinned
+    # Python packages, npm packages and the renderer's browser), then the
+    # synthetic smoke test, which cuts generated footage and renders the
+    # motion sample. Informational only, like the windows job.
+    timeout-minutes: 30
+    runs-on: windows-latest
+    continue-on-error: true
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: FFmpeg on PATH
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            choco install ffmpeg -y --no-progress
+          fi
+          ffmpeg -hide_banner -version | head -1
+      - name: Media setup
+        run: python scripts/setup.py
+      - name: Setup check
+        if: ${{ !cancelled() }}
+        run: python scripts/setup.py --check
+      - name: Synthetic smoke test (cut and motion render)
+        if: ${{ !cancelled() }}
+        run: python scripts/smoke.py
+      - name: Smoke report
+        if: ${{ !cancelled() }}
+        run: cat runtime/smoke-report.json
+  audits:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: python3 -m pip install pip-audit==2.10.1
+      - run: python3 -m pip_audit --no-deps --disable-pip -r requirements.lock.txt
+      - run: python3 -m pip_audit --no-deps --disable-pip -r requirements-transcription-macos.lock.txt
+  release-gate:
+    if: always()
+    needs: [core, audits]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all test and audit jobs
+        env:
+          CORE_RESULT: ${{ needs.core.result }}
+          AUDIT_RESULT: ${{ needs.audits.result }}
+        run: test "$CORE_RESULT" = success && test "$AUDIT_RESULT" = success

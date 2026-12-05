@@ -73,7 +73,7 @@ Printify CANNOT point a product at the Shopify delivery profile "Stickers and Sh
   (verified in Shopify 2026-11-22); 5 single stickers
   $4 to $6 and sticker sheet $11.99 to $13.99 (6x4 only) (3 active, 3 Draft);
   FÆ mascot stickers (added 2026-10-03, collection `fae`): 4 kiss-cut
-  $3.99 to $7.99 and FÆ Sticker Sheet: Four Poses $12.99 to $19.99.
+  $3.99 to $7.99 and FÆ Sticker Sheet: Four Poses $11.99 to $19.99.
   FÆ Doll Kiss-Cut Sticker is LIVE on purpose (Maurice kept it live
   2026-11-17; $4.99 to $5.99). The FÆ "Mascot Poses" sheet is Archived.
   A Printify publish with those boxes ticked resets Shopify prices, images and copy, and drops new

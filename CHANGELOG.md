@@ -308,3 +308,5 @@ Why: repo held the stale 2026/10/10 landscape; this fix missed the PR #70 merge.
 Why: Maurice keeps the plan paused until the site is fully ready, so unpause day should be one pass through a list.
 2026/11/25: LAUNCH_CHECKLIST.md updated: Content OS and FAE Doll sticker items ticked, Reels section added (save MP4s, V02 review, FAE voice gate), relaunch target noted.
 Why: Content OS session finished item 9; new open items came out of it.
+2026/12/06: Added social/reels/WORKSHOP_FORMATS.md: FÆ workshop reel formats and locked prompt block.
+Why: Maurice chose the fabric-workshop setting for all reel and promo content.

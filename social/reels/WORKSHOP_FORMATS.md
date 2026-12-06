@@ -15,12 +15,16 @@ Every video carries at least one tech element: terminal overlay line, bench moni
 
 ## Prompt block (locked)
 ```
-CHARACTER (match the attached FÆ reference image exactly; never redesign):
-FÆ, a hand-stitched black denim doll with rainbow thread seams in
-red, orange, yellow, green, blue and purple. Rounded head, two pointed
-ears with frayed denim edges, grey metal-rimmed round eyes, a wide
-stitched grin lined in rainbow thread, thick-cuffed hands. Same body
-proportions in every shot. Gender-neutral: no gendered styling.
+CHARACTER: FÆ exactly as in the attached reference frame. Do not
+redescribe or redesign the face. Keep the small dark button eyes and
+the warm rainbow-stitched grin from the reference. Same proportions
+every shot. Gender-neutral.
+
+POSE AND EXPRESSION: body turned three-quarters toward the garment,
+face angled between the camera and the garment, never staring dead-on
+at the camera. Eyes small, in the reference position, no extra white
+around them, no glow. Cheeky, warm, a little sly. Not menacing, not
+eerie, not wide-eyed.
 
 SET (one continuous fabric workshop, same layout every time):
 Dark, warm, low-key. A worn wooden workbench in the foreground with
@@ -38,16 +42,18 @@ height (print centre 0.65 of the way from collar to armpit).
 
 MOOD:
 Dry, sly, confident, deadpan with energy. FÆ is the presenter, not a
-villain. Expression cheeky and warm, never menacing.
+villain.
 
 NEVER:
 Invented text or logos, extra products, price tags, discount
-language, a gendered FÆ, or competitor-style styling.
+language, a gendered FÆ, wide-eyed or staring or glowing eyes,
+competitor-style styling.
 ```
 Per-shot line, e.g.: `SHOT: FÆ gestures at the hoodie with the right hand, mannequin in the background. Motion: 6 s, slow push-in, FÆ nods once.`
 
 ## Rules
 - Composite every print from the real print file. Never ship AI-rendered garment text (the 2026-12-05 test render's 404 tee typeface and sleeve wordmark did not match).
-- One FÆ reference image for every generation, to stop drift.
-- Review the button-style eyes and grin before paid use: close to the banned film references; keep expression warm.
+- Reference: use a frame from the approved 13.2 s 404 workshop reel (Maurice, 2026-12-06; frame at 0 s: full body, FÆ pointing at the mannequin) as the start frame and character reference for every clip. Never regenerate FÆ's face from words: the 2026-12-06 text description rendered a staring, scary face.
+- Video prompts: FÆ glances at the camera once at most, then back at the garment. Dead-on eye contact reads as horror.
+- Button-style eyes are close to the banned film references: keep the expression warm, review before paid use.
 - Print placement or file changes need Maurice's OK in that session.

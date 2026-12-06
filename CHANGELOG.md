@@ -312,3 +312,5 @@ Why: Content OS session finished item 9; new open items came out of it.
 Why: Maurice chose the fabric-workshop setting for all reel and promo content.
 2026/12/04: tools/ai-video-studio/ added: exact source of AI Video Studio v0.1.0-beta.19 (MIT) plus FAEBRIQ-COPY.md with setup steps.
 Why: cloud containers get wiped; the studio was lost once and had to be reinstalled.
+2026/12/06: WORKSHOP_FORMATS.md: face now comes from the approved 404 reel frame, not text; added no-staring rules.
+Why: the text-described face rendered scary; the reference frame stays warm.

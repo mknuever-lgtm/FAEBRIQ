@@ -318,3 +318,5 @@ Why: the text-described face rendered scary; the reference frame stays warm.
 Why: Maurice chose the monitor-as-compiler tech device for the first workshop reel.
 2026/12/08: WORKSHOP_FORMATS.md: added the Compile the print (Flow) prompt, post steps and checks.
 Why: first monitor-prop format for the workshop reels.
+2026/12/08: Added social/reels/2026-12-08-rotation1-404-tee-branded.mp4: Rotation 1 workshop reel, brand bug, product lower-third, end card (12 s, muted, not posted).
+Why: Maurice asked to keep the branded proof in the repo; footage is upscaled 360p, to be rebuilt from the Flow original.

@@ -316,3 +316,5 @@ Why: cloud containers get wiped; the studio was lost once and had to be reinstal
 Why: the text-described face rendered scary; the reference frame stays warm.
 2026/12/08: WORKSHOP_FORMATS.md: added the Compile the print (Rotation 1) Flow prompt and post timeline.
 Why: Maurice chose the monitor-as-compiler tech device for the first workshop reel.
+2026/12/08: WORKSHOP_FORMATS.md: added the Compile the print (Flow) prompt, post steps and checks.
+Why: first monitor-prop format for the workshop reels.

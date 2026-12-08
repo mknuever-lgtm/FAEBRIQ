@@ -57,3 +57,39 @@ Per-shot line, e.g.: `SHOT: FÆ gestures at the hoodie with the right hand, mann
 - Video prompts: FÆ glances at the camera once at most, then back at the garment. Dead-on eye contact reads as horror.
 - Button-style eyes are close to the banned film references: keep the expression warm, review before paid use.
 - Print placement or file changes need Maurice's OK in that session.
+
+## Format 2 prompt: Compile the print (Rotation 1, 404 tee)
+Start frame: the blank-tee still with the good FÆ face and the bench monitor showing a clean `> _` cursor. Flow mode: Frames to Video, frame attached in the prompt bar (check the thumbnail shows). Length: 8 s, 9:16, audio off.
+
+Flow prompt (motion only, camera LOCKED so the print composite stays aligned):
+```
+The doll in the start frame turns its head toward the small monitor, points a glove at it, then glances at the camera once with a small sly nod, then points at the black tee on the mannequin. Locked camera, no zoom, no push-in. String lights twinkle, the cursor on the monitor blinks. Keep the doll, the monitor, the tee and the shop exactly as in the frame. The tee stays plain black with no print. No new objects, no added text, no music, no speech.
+```
+
+Post timeline (all text and the print are composited, never generated):
+- 0 to 1.5 s: cursor blinks, FÆ points at the monitor.
+- 1.5 to 2.5 s: type on the monitor: `> compile 404_tee`
+- 2.5 to 5 s: progress bar fills on the monitor, 0 to 100%.
+- 5 to 6 s: real 404 print wipes onto the tee left to right (bar last), 2-frame glitch. Reuse the v2 reel's print placement.
+- 6 to 7 s: hold, overlay `status: served`.
+- 7 to 10 s: end card, real Shopify product photo, exact live title (`FÆBRIQ '404: Straight Not Found' Tee`), `USD 32`, `S to 3XL`, faebriq.com, `Join the list at faebriq.com` while checkout is paused. No "shop now", no launch date. Re-check title and price in live Shopify the day it posts.
+
+Caption: `Compiled. 404: Straight Not Found. USD 32, S to 3XL, same price every size. Join the list: faebriq.com`
+
+## Format 2 prompt: Compile the print (404 tee, Google Flow)
+Start frame (Frames to Video, attached in the prompt bar): the blank-tee still with the good FÆ face and the small monitor showing `> _` (Blank-tee_still_v3). 9:16, 8 s, audio off.
+
+Flow prompt (motion only; Veo does not know the name FÆ):
+```
+The doll in the start frame glances once at the small monitor on the bench, then looks back at the black tee on the mannequin and points at it with the right glove. The cursor on the monitor keeps blinking. Slow push-in toward the tee. String lights twinkle. Keep the doll, the garment, the monitor and the shop exactly as in the frame. The tee stays blank: no print, no text, no logo. No new objects, no music, no speech.
+```
+
+Post (all composited, nothing AI-generated):
+- 0 to 1 s: cursor blinks. 1 s overlay: `> compile 404_tee`
+- 2 to 5 s: six-block pride bar fills left to right as a progress bar, line `[######----] 60%`
+- 5 s: the real 404 print wipes onto the tee in time with the bar (locked height 0.65, full-width bar, small FÆBRIQ wordmark on the sleeve only), overlay `status: served`
+- 5 to 8 s: hold on the tee
+- End card, 3 s: real Shopify product photo, wordmark, exact product name, USD 32, S to 3XL, `Join the list at faebriq.com` (no "shop now" while checkout is paused, no date)
+- Caption: `Straight not found. The tee is found. USD 32, S to 3XL, same price every size.` Price must match live Shopify the day it posts.
+
+Checks: blank tee has no generated text; face matches the reference reel; one glance at the monitor, no stare at camera; monitor shows only the cursor (screen text is composited); audio discarded.

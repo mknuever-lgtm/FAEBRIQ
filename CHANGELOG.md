@@ -320,3 +320,5 @@ Why: Maurice chose the monitor-as-compiler tech device for the first workshop re
 Why: first monitor-prop format for the workshop reels.
 2026/12/08: Added social/reels/2026-12-08-rotation1-404-tee-branded.mp4: Rotation 1 workshop reel, brand bug, product lower-third, end card (12 s, muted, not posted).
 Why: Maurice asked to keep the branded proof in the repo; footage is upscaled 360p, to be rebuilt from the Flow original.
+2026/12/09: CLAUDE.md: email signup captcha stays off, never suggest it.
+Why: Maurice said it blocked real customers before.

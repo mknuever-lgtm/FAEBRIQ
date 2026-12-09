@@ -62,6 +62,9 @@ Printify CANNOT point a product at the Shopify delivery profile "Stickers and Sh
   free at $50 and over (verified in Shopify 2026-11-22; the SPOKE profile
   holds only the Archived "Kiss-Cut Stickers"). Never write "free shipping
   on everything".
+- Email signup captcha (hCaptcha) stays OFF (Maurice, 2026-12-09): it blocked
+  real customers before. Never suggest turning it on. For bot signups: prune
+  junk before each send; a theme honeypot only with Maurice's OK.
 - Live catalog (repriced in Shopify 2026-10-01; tees raised $30 to $32 on
   2026-10-06 after Printify costs showed large-size Canada tees losing
   money at $30): 6 tees (404, Code It, Deploying, Not A Bug, Off The Clock,

@@ -323,3 +323,4 @@ Why: Maurice asked to keep the branded proof in the repo; footage is upscaled 36
 2026/12/09: CLAUDE.md: email signup captcha stays off, never suggest it.
 Why: Maurice said it blocked real customers before.
 2026/12/10: added social/reels/2026-12-10-rotation1-404-tee-voiceover.mp4 (16.8 s, voiceover, 4 s end card from the 12/08 reel). Why: Maurice sent 720p footage with voiceover for the 404 tee reel.
+2026/12/10: replaced 2026-12-10-rotation1-404-tee-voiceover.mp4 with 1080x1920 build (Maurice's clean rebuild, correct wordmark bug) plus a native 1080 end card from the live Shopify front flat. Why: retire the DejaVu text and 720p end card.

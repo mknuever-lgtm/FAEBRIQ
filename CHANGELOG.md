@@ -329,3 +329,4 @@ Why: Maurice said it blocked real customers before.
 2026/12/27: added voiced versions of the 4 reel shells (social/reels/2026-12-27-*-voiced.mp4): Kokoro voice C (af_heart + am_michael blend), cuts and captions retimed to the delivery. Why: Maurice picked voice C.
 2026/12/27: re-voiced 2026-12-10-rotation1-404-tee-voiceover.mp4 with voice C (same script, real-print body trimmed to 11.9 s) and rebuilt its end card from the live Shopify 404 photo. Why: one voice across the series; old end card photo was no longer live.
 2026/12/27: image record synced to live Shopify gallery for the 404 tee: 3 live images saved and added, 6 old rows marked NOT IN LIVE GALLERY. Why: live gallery images were not recorded.
+2026/12/27: correction to the two image-record lines above: the live images were already recorded by the base-branch backfill (files ...-2026-12-12), so the duplicate rows and files were dropped in the merge. Net change: 21 stale rows marked NOT IN LIVE GALLERY.

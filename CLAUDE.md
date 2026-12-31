@@ -56,8 +56,11 @@ Printify CANNOT point a product at the Shopify delivery profile "Stickers and Sh
   joke isn't oversold, not that there's no energy behind it. Rendering this
   as a bored technician reciting specs is a bug — always re-read output for
   "does this sound boring" before treating dry/deadpan instructions as done.
-- Store: Shopify, faebriq.com, USD, ships US + Canada only. Free shipping
-  baked into prices for apparel, cap and tote. Stickers + sheets ship via the
+- Store: Shopify, faebriq.com, USD, ships US + Canada only, NOT Quebec (no
+  Shopify profile covers it; the shipping policy says so). Apparel, cap and
+  tote ("General profile"): free US shipping, baked into prices; Canada flat
+  $9.99, no free threshold (verified in Shopify 2026-12-31; the 404 tote was
+  not checked, it is Draft). Stickers + sheets ship via the
   "Stickers and Sheets" shipping profile: $4.99 US / $9.99 CA under $50,
   free at $50 and over (verified in Shopify 2026-11-22; the SPOKE profile
   holds only the Archived "Kiss-Cut Stickers"). Never write "free shipping

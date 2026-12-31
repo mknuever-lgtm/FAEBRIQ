@@ -114,12 +114,13 @@ Printify CANNOT point a product at the Shopify delivery profile "Stickers and Sh
   Cap = OTTO 18-253 via Printify Choice, DTF. Embroidery verified not
   applicable (2026-11-19): Duplium offers DTF only for this blank; never
   claim embroidery anywhere.
-- Themes: `faebriqtheme-launch-fix` = LIVE (MAIN, verified in Shopify
-  2026-11-03): any edit to it is public at once.
-  `faebriqtheme-launch-2026-08-06-review` = unpublished. Never publish themes
-  without an explicit instruction. `faebriqtheme-launch-fix` (Shopify id
-  145284005955) is the ONLY theme Claude may edit; never write to any other
-  theme (Maurice, 2026-10-01).
+- Themes: `faebriqtheme-launch-fix-v7-rainbow7` (Shopify id 191322947651) =
+  LIVE (MAIN, verified in Shopify 2026-12-31): any edit to it is public at
+  once. All other themes are unpublished, including `faebriqtheme-launch-fix`
+  (now id 189810704451; the old id 145284005955 no longer exists). Never
+  publish themes without an explicit instruction. v7-rainbow7 is the ONLY
+  theme Claude may edit; never write to any other theme (Maurice, 2026-12-31,
+  replaces the 2026-10-01 rule that named `faebriqtheme-launch-fix`).
 
 ## Output style
 - No em dashes and no en dashes in any output: chat replies, reports,

@@ -336,3 +336,6 @@ Why: Maurice said it blocked real customers before.
 2026/12/30: Circuit Cap square front replaced by the 2026-12-12 studio front (1649x2048) via Printify, Images-only publish; on-model alt text restored; image record updated (3 rows added, 3 marked NOT IN LIVE GALLERY). Why: square photo broke the 4:5 gallery rule.
 2026/12/31: CLAUDE.md theme lines updated: faebriqtheme-launch-fix-v7-rainbow7 is live and the only theme Claude may edit. Why: the file still named faebriqtheme-launch-fix, which is now unpublished.
 2026/12/31: CLAUDE.md shipping lines corrected: apparel, cap and tote ship free to the US and flat $9.99 to Canada, no Quebec. Why: the file said free shipping without the Canada exception; Shopify rates and policy say otherwise.
+2026/12/31: Shopify US rate description corrected to "Free shipping within the United States." Why: it also promised Canada, which pays a flat USD 9.99.
+2026/12/31: added the workshop 404 reel (voice C, captions, real print composited over the AI one) and a captioned plain-backdrop version. Why: Maurice wants captions and the workshop storyline.
+2026/12/31: added WORKSHOP_PLAYGROUND_PROMPT.md and a blank-tee reference frame. Why: Maurice wants varied workshop content from other models, with FÆ as the designer.
